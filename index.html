@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🐋 Humpback Whale Windmill Simulation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="left-panel">
+    <div class="controls-section">
+      <h3>🕹 Simulation Controls</h3>
+      <div class="toggle-container">
+        <span>Dark Mode</span>
+        <label class="switch">
+          <input type="checkbox" id="darkModeToggle" onchange="toggleDarkMode()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-container">
+        <span>Enable Tubercles</span>
+        <label class="switch">
+          <input type="checkbox" id="tuberclesToggle" onchange="toggleTubercles()">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <label for="windSpeed">Wind Speed</label>
+      <input type="range" id="windSpeed" min="0.5" max="5" step="0.1" value="2">
+
+      <button onclick="startSimulation()">Start Turbine</button>
+      <button onclick="stopSimulation()">Stop Turbine</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <div class="container">
+      <h2>🐋 Bio-Inspired Wind Turbine</h2>
+
+      <div class="windmill-tower"></div>
+      <div class="windmill-hub">
+        <div class="rotor" id="rotor">
+          <div class="blade" id="blade1"></div>
+          <div class="blade" id="blade2"></div>
+          <div class="blade" id="blade3"></div>
+        </div>
+      </div>
+
+      <div class="airflow" id="airflow">
+        <div class="air"></div>
+        <div class="air"></div>
+        <div class="air"></div>
+        <div class="air"></div>
+      </div>
+
+      <div class="efficiency-box">
+        <h3>Efficiency Improvement</h3>
+        <div class="efficiency-bar-container" id="effContainer">
+          <div class="tooltip" id="effTooltip">Tubercles disabled</div>
+          <div class="efficiency-bar" id="effBar"></div>
+        </div>
+        <p><strong>Current Efficiency:</strong> <span id="effValue">—</span></p>
+      </div>
+
+      <div class="status-box">
+        <p><strong>Status:</strong> <span id="status">Stopped</span></p>
+        <p><strong>Power Output:</strong> <span id="power">0.0</span> kW</p>
+      </div>
+
+      <p style="font-weight:bold;">Topic:- Bio-Inspired Wind Turbines from Humpback Whales Tubercles</p>
+      <p style="margin-top:20px;font-weight:bold;">Team Members:</p>
+      <p style="margin-top:20px;font-weight:bold;">Amrit Rout (A300)</p>
+      <p style="margin-top:20px;font-weight:bold;">Dhruv Bhangale (A325)</p>
+      <p style="margin-top:20px;font-weight:bold;">Arnav Dalal (A326)</p>
+      
+    </div>
+  </div>
+
+  <div class="sidebar">
+    <h3>🌬 Humpback Whale Efficiency</h3>
+    <p>Tubercles along whale flippers improve airflow and delay stall, allowing smoother laminar flow and more lift.</p>
+    <p>In windmills, these features reduce drag and improve low-speed performance — increasing efficiency gradually as airflow stabilizes.</p>
+
+    <div class="faq-section">
+      <h3>🧠 FAQ – Bio-Mimicry & Tubercles</h3>
+      <div class="faq-item"><div class="faq-question">What are tubercles?<span>+</span></div><div class="faq-answer">Tubercles are rounded bumps found along the leading edge of humpback whale flippers. They control fluid flow and delay stall, improving lift and maneuverability.</div></div>
+      <div class="faq-item"><div class="faq-question">How do tubercles improve wind turbine performance?<span>+</span></div><div class="faq-answer">By disrupting airflow in a controlled way, tubercles reduce drag and prevent early airflow separation. This allows turbines to operate efficiently even at low wind speeds.</div></div>
+      <div class="faq-item"><div class="faq-question">Why are humpback whales an inspiration for engineers?<span>+</span></div><div class="faq-answer">Humpback whales exhibit remarkable hydrodynamic efficiency. Their flipper design provides insights for bio-inspired engineering in energy systems, fans, and aircraft wings.</div></div>
+      <div class="faq-item"><div class="faq-question">Are real wind turbines using tubercle blades?<span>+</span></div><div class="faq-answer">Yes! Several experimental and small-scale turbines use tubercle-edged blades, showing reduced noise, improved stability, and better performance in turbulent conditions.</div></div>
+      <div class="faq-item"><div class="faq-question">What is laminar flow in this context?<span>+</span></div><div class="faq-answer">Laminar flow is smooth, consistent air movement across a surface. Tubercles help maintain this flow longer before turbulence forms, making the turbine more efficient.</div></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
