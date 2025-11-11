@@ -1,0 +1,289 @@
+:root {
+    --bg-color: #f0f8ff;
+    --text-color: #333;
+    --container-bg: #fff;
+    --sidebar-bg: #e6f7ff;
+    --tower-color: #5a5a5a;
+    --hub-color: #cc0000;
+    --blade-gradient-start: #4682b4;
+    --blade-gradient-end: #3a6892;
+    --button-bg: #007bff;
+    --button-text: #fff;
+    --toggle-border: #ccc;
+  }
+
+  body.dark-mode {
+    --bg-color: #1e1e1e;
+    --text-color: #f5f5f5;
+    --container-bg: #2d2d2d;
+    --sidebar-bg: #3a3a3a;
+    --tower-color: #999;
+    --hub-color: #ff6666;
+    --blade-gradient-start: #294a6b;
+    --blade-gradient-end: #203a55;
+    --button-bg: #66b3ff;
+    --button-text: #1e1e1e;
+    --toggle-border: #555;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    display: flex;
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s;
+  }
+
+  h2, h3, p, span, label {
+    color: var(--text-color);
+    transition: color 0.5s;
+  }
+
+  .left-panel {
+    flex: 1;
+    background: var(--sidebar-bg);
+    padding: 20px;
+    box-shadow: inset -2px 0 8px rgba(0,0,0,0.1);
+  }
+
+  .main-content {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 20px;
+  }
+
+  .sidebar {
+    flex: 1;
+    padding: 20px;
+    background-color: var(--sidebar-bg);
+    overflow-y: auto;
+  }
+
+  .container {
+    background-color: var(--container-bg);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    text-align: center;
+    width: 400px;
+    position: relative;
+  }
+
+  .windmill-tower {
+    width: 20px;
+    height: 150px;
+    background-color: var(--tower-color);
+    margin: 0 auto;
+    border-radius: 0 0 5px 5px;
+  }
+
+  .windmill-hub {
+    width: 30px;
+    height: 30px;
+    background-color: var(--hub-color);
+    border-radius: 50%;
+    margin: -15px auto 0;
+    position: relative;
+  }
+
+  .rotor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform-origin: 0 0;
+  }
+
+  .blade {
+    position: absolute;
+    width: 120px;
+    height: 30px;
+    background: linear-gradient(90deg, var(--blade-gradient-start), var(--blade-gradient-end));
+    border-radius: 15px;
+    transform-origin: 0 50%;
+    transition: clip-path 0.8s;
+  }
+
+  .blade.tubercles-enabled {
+    clip-path: polygon(0 0%, 10% 20%, 20% 10%, 30% 25%, 40% 10%, 50% 25%, 60% 10%, 70% 25%, 80% 10%, 90% 25%, 100% 15%, 100% 85%, 90% 75%, 80% 90%, 70% 75%, 60% 90%, 50% 75%, 40% 90%, 30% 75%, 20% 90%, 10% 75%, 0 85%);
+  }
+
+  .blade:nth-child(1) { transform: rotate(90deg) translate(-15px, 0); }
+  .blade:nth-child(2) { transform: rotate(210deg) translate(-15px, 0); }
+  .blade:nth-child(3) { transform: rotate(330deg) translate(-15px, 0); }
+
+  .rotating { animation: spin linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .controls-section {
+    padding: 15px;
+    border-radius: 8px;
+    background: var(--container-bg);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    margin-bottom: 15px;
+  }
+
+  .controls-section h3 {
+    text-align: left;
+    color: var(--hub-color);
+    border-bottom: 2px solid var(--hub-color);
+    padding-bottom: 5px;
+  }
+
+  .toggle-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+  }
+
+  .switch {
+    position: relative;
+    display: inline-block;
+    width: 40px;
+    height: 24px;
+  }
+
+  .switch input { opacity: 0; width: 0; height: 0; }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.4s;
+    border-radius: 24px;
+  }
+
+  .slider:before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider { background-color: var(--button-bg); }
+  input:checked + .slider:before { transform: translateX(16px); }
+
+  button {
+    display: block;
+    width: 100%;
+    margin: 6px 0;
+    padding: 8px 15px;
+    background: var(--button-bg);
+    color: var(--button-text);
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  button:hover { background-color: #0056b3; }
+
+  .airflow {
+    position: relative;
+    height: 80px;
+    width: 100%;
+    margin-top: 20px;
+    overflow: hidden;
+  }
+
+  .air {
+    position: absolute;
+    top: 40px;
+    height: 2px;
+    width: 40px;
+    background: rgba(135, 206, 250, 0.8);
+    border-radius: 2px;
+    animation: flow linear infinite;
+  }
+
+  @keyframes flow {
+    from { left: -50px; opacity: 0.4; }
+    to { left: 450px; opacity: 0.8; }
+  }
+
+  .air:nth-child(2) { top: 30px; animation-delay: 0.5s; }
+  .air:nth-child(3) { top: 50px; animation-delay: 1s; }
+  .air:nth-child(4) { top: 20px; animation-delay: 1.5s; }
+
+  .efficiency-bar-container {
+    background-color: #ccc;
+    width: 100%;
+    height: 20px;
+    border-radius: 5px;
+    margin-top: 5px;
+    position: relative;
+    cursor: pointer;
+  }
+
+  .efficiency-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #00c853, #76ff03);
+    width: 0%;
+    border-radius: 5px;
+    transition: width 1s;
+  }
+
+  .tooltip {
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: #222;
+    color: #fff;
+    padding: 3px 6px;
+    font-size: 12px;
+    border-radius: 3px;
+    opacity: 0;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  .efficiency-bar-container:hover .tooltip {
+    opacity: 1;
+  }
+
+  .faq-section { margin-top: 20px; }
+
+  .faq-item {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #aaa;
+    padding-bottom: 8px;
+  }
+
+  .faq-question {
+    cursor: pointer;
+    font-weight: bold;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    color: var(--text-color);
+  }
+
+  .faq-item.open .faq-answer {
+    max-height: 200px;
+  }
+
+  @media (max-width: 900px) {
+    body { flex-direction: column; }
+    .left-panel, .main-content, .sidebar { width: 100%; }
+    .container { width: 90%; }
+  }
